@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Zylu Employee Management Portal">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Zylu Employees">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Zylu Employee Management</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #090B0E;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #zylu-preloader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #090B0E;
+      z-index: 9999;
+      transition: opacity 0.25s ease-out;
+    }
+    #zylu-preloader.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .zylu-ring-wrap {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zylu-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid #232833;
+      border-top-color: #DC2626;
+      border-right-color: #F87171;
+      animation: zylu-spin 1.1s linear infinite;
+    }
+    .zylu-logo-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      animation: zylu-pulse 1.4s ease-in-out infinite;
+    }
+    .zylu-loader-text {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #9CA3AF;
+      letter-spacing: 0.2px;
+    }
+    @keyframes zylu-spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes zylu-pulse {
+      0%, 100% { transform: scale(0.96); }
+      50% { transform: scale(1.04); }
+    }
+  </style>
+</head>
+<body>
+  <div id="zylu-preloader" aria-label="Loading Zylu Employee Management">
+    <div class="zylu-ring-wrap">
+      <div class="zylu-ring"></div>
+      <img class="zylu-logo-img" src="icons/Icon-192.png" alt="Zylu logo" />
+    </div>
+    <div class="zylu-loader-text">Loading Zylu Console...</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('zylu-preloader');
+      if (loader) {
+        loader.classList.add('fade-out');
+        setTimeout(function () { loader.remove(); }, 280);
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

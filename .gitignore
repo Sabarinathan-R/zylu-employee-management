@@ -1,0 +1,22 @@
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Laravel Backend
+backend/vendor/
+backend/.env
+backend/.phpunit.cache/
+backend/database/*.sqlite
+backend/storage/*.key
+backend/storage/logs/*.log
+
+# Flutter Frontend
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/build/
+frontend/ios/Pods/
+frontend/ios/.symlinks/
+frontend/macos/Flutter/ephemeral/
+frontend/android/.gradle/
